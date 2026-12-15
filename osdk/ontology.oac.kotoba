@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-natural-person
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.naturalpersonappview.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-natural-person")
+  (:iri-base "https://itonami.cloud/ns/natural-person-appview#")
+
+  (class :natural-person-appview/XrpcRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:natural-person-appview/DomainGovernedArtifact])
+    (:primary-key :natural-person-appview/entityId)
+    (:required [:natural-person-appview/entityId :natural-person-appview/method :natural-person-appview/payloadSizeBytes :natural-person-appview/receivedAt :natural-person-appview/isRelayed])
+    (:invariant "Every XrpcRequest must have a non-nil method and receivedAt before relayedToUpstream link is established.")
+    (:meaning "Guards that every XRPC request relayed through the worker is logged with method, size, and timestamp before forwarding."))
+
+  (class :natural-person-appview/WorkerDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:natural-person-appview/DomainGovernedArtifact])
+    (:primary-key :natural-person-appview/entityId)
+    (:required [:natural-person-appview/entityId :natural-person-appview/deploymentPath :natural-person-appview/nanoid :natural-person-appview/compiledAt :natural-person-appview/isActive])
+    (:invariant "Once isActive is true on a WorkerDeployment, compiledAt and deploymentPath must remain immutable.")
+    (:meaning "Ensures that a WorkerDeployment bundle is never modified after compilation; changes require a new deployment unit."))
+
+  (class :natural-person-appview/JurisdictionalRule
+    (:extends [:kotoba/Resource])
+    (:implements [:natural-person-appview/DomainGovernedArtifact])
+    (:primary-key :natural-person-appview/entityId)
+    (:required [:natural-person-appview/entityId :natural-person-appview/jurisdictionCode :natural-person-appview/ruleVersion :natural-person-appview/isEnforced :natural-person-appview/lastEvaluatedAt])
+    (:invariant "An IdentityResolution linked via evaluatedUnderRule must reference a JurisdictionalRule where isEnforced is true.")
+    (:meaning "Prevents identity resolutions from proceeding when the applicable jurisdictional rule is not enforced."))
+
+  (class :natural-person-appview/CohortDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:natural-person-appview/DomainGovernedArtifact])
+    (:primary-key :natural-person-appview/entityId)
+    (:required [:natural-person-appview/entityId :natural-person-appview/cohortLabel :natural-person-appview/populationSize :natural-person-appview/isicCode])
+    (:invariant "A RouteHandler linked via deployedToWorker must have hasTests equal to true.")
+    (:meaning "Enforces that every RouteHandler in production has associated kotoba.test coverage before deployment."))
+
+  (class :natural-person-appview/RouteHandler
+    (:extends [:kotoba/Resource])
+    (:implements [:natural-person-appview/DomainGovernedArtifact])
+    (:primary-key :natural-person-appview/entityId)
+    (:required [:natural-person-appview/entityId :natural-person-appview/handlerName :natural-person-appview/sourceFile :natural-person-appview/hasTests :natural-person-appview/lastModifiedAt])
+    (:invariant "Every CohortDefinition must have an isicCode matching the blueprint's :itonami.blueprint/isic-rev5 value (6390).")
+    (:meaning "Validates that cohort definitions align with the ISIC Rev.5 classification declared in blueprint.edn."))
+
+  (class :natural-person-appview/IdentityResolution
+    (:extends [:kotoba/Resource])
+    (:implements [:natural-person-appview/DomainGovernedArtifact])
+    (:primary-key :natural-person-appview/entityId)
+    (:required [:natural-person-appview/entityId :natural-person-appview/didIdentifier :natural-person-appview/resolutionStatus :natural-person-appview/confidenceScore :natural-person-appview/resolvedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of natural-person identity resolution attempt against the declared DID."))
+
+  (relation :natural-person-appview/relayedToUpstream
+    (:from :natural-person-appview/XrpcRequest)
+    (:to :natural-person-appview/WorkerDeployment)
+    (:foreign-key :natural-person-appview/entityId))
+
+  (relation :natural-person-appview/evaluatedUnderRule
+    (:from :natural-person-appview/IdentityResolution)
+    (:to :natural-person-appview/JurisdictionalRule)
+    (:foreign-key :natural-person-appview/entityId))
+
+  (relation :natural-person-appview/handledByRoute
+    (:from :natural-person-appview/XrpcRequest)
+    (:to :natural-person-appview/RouteHandler)
+    (:foreign-key :natural-person-appview/entityId))
+
+  (relation :natural-person-appview/deployedToWorker
+    (:from :natural-person-appview/RouteHandler)
+    (:to :natural-person-appview/WorkerDeployment)
+    (:foreign-key :natural-person-appview/entityId))
+
+  (relation :natural-person-appview/segmentedByCohort
+    (:from :natural-person-appview/IdentityResolution)
+    (:to :natural-person-appview/CohortDefinition)
+    (:foreign-key :natural-person-appview/entityId))
+
+  (action :natural-person-appview/relay-xrpc-request
+    (:target :natural-person-appview/XrpcRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Forward an incoming XRPC request to the upstream MCP router endpoint."))
+
+  (action :natural-person-appview/deploy-worker-bundle
+    (:target :natural-person-appview/WorkerDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compile ClojureScript sources via shadow-cljs :esm and deploy to Cloudflare Worker."))
+
+  (action :natural-person-appview/evaluate-jurisdiction
+    (:target :natural-person-appview/JurisdictionalRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run compliance evaluation against a jurisdictional rule set for a given identity resolution."))
+
+  (action :natural-person-appview/register-cohort
+    (:target :natural-person-appview/CohortDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a demographic cohort definition with ISIC classification."))
+
+  (action :natural-person-appview/resolve-did-identity
+    (:target :natural-person-appview/IdentityResolution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attempt resolution of a declared DID against the identity registry."))
+
+)

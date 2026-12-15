@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-natural-person-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNaturalPerson",
+  "ontologySha256": "2533721e874b90a2b1aa01769f26754df1ecdf5f9e1b6e2c60e8bc2dcda9269a",
+  "ontologyMetadataSha256": "3a333d4b02c389676638c690bb4669dcd19cd2855879a15073e7e80b45e87ab1",
+  "sdkTreeSha256": "5ba5b12cd3763a7196671d941e1cfcb68383dc2d459a4b7754000a10bf9e6dc9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "55545c66c19ac143006664237cb758f7e3f52bffc444d7b68744aea6aaf524f7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b5725d2b134912039547a900ed5d68bf1ba228615609ec378c70bf407ae47472"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "26b938b7c1b5b70754a6338cdcf0e176e1c76d95d079fb816c76e85819879990"
+    },
+    {
+      "path": "sdk/ontology/actions/deployWorkerBundle.ts",
+      "sha256": "473fac6ddb31503da3eb9dc575d379eac2e4bdf005512e68a1162c7a781a7f88"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateJurisdiction.ts",
+      "sha256": "821636210ab740075026330468c32827d50ca375f4afb2626a3ea1576e0d48b8"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCohort.ts",
+      "sha256": "044974be16532c254ef21deabeb75a1ad4b8462741c5ac60bd536f6a8c1950ca"
+    },
+    {
+      "path": "sdk/ontology/actions/relayXrpcRequest.ts",
+      "sha256": "36f5a018dbb71dd9907cc147f9697ed1879005603d7289fcb8c0d59ceb7b0f6f"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveDidIdentity.ts",
+      "sha256": "ac7f1c16b1189320a32f7cd55c0ccd69b79f2efd9b37716d7c3ee50478a05e1c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d591124c1eea9fa8f6bf5af7758a8990bafcbb3fd4632798a6c90303d861c6db"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0e41e6a5faedc7c0481bc59f3c850ca5ccacb6e1cd6d21fa2e29f1e9899f62c4"
+    },
+    {
+      "path": "sdk/ontology/objects/CohortDefinition.ts",
+      "sha256": "229f0ceafbecc2f2eab5ee76d0a543d23ff1f61a8bdddd861d8a109bd7d80f79"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityResolution.ts",
+      "sha256": "bb02453f45a0b9110540609218b43f9e30190512ac10502b15864214cd379138"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionalRule.ts",
+      "sha256": "5bc40a852ded368508065348b2d643eeaad9cc9f63d6eac7e08d8e5bb951fb55"
+    },
+    {
+      "path": "sdk/ontology/objects/RouteHandler.ts",
+      "sha256": "3de83c785ab998fd15a680be1cae324d65b84338a46b658edab990196880ca22"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkerDeployment.ts",
+      "sha256": "5ce1707991ec2b736bf6d99176c79324536fec2fefa2f9cd1b447604fad904c3"
+    },
+    {
+      "path": "sdk/ontology/objects/XrpcRequest.ts",
+      "sha256": "fd5525cb1949c6f075a14069cb94f13d6dde39c69065f8aa35514194d919c96b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
