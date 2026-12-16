@@ -17,22 +17,44 @@ import type {
 
 export namespace CohortDefinition {
   export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
+    | 'cohortId'
     | 'cohortLabel'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
+    | 'ontologyVerificationState'
     | 'populationSize'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly segmentedResolutions: $SingleLinkAccessor<IdentityResolution>;
+    readonly identityResolutions: IdentityResolution.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CohortId'
+     */
+    readonly cohortId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -54,12 +76,6 @@ export namespace CohortDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -72,15 +88,27 @@ export namespace CohortDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PopulationSize'
      */
     readonly populationSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,14 +142,14 @@ export interface CohortDefinition extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CohortDefinition';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'cohortId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CohortDefinition.ObjectSet;
     props: CohortDefinition.Props;
     linksType: CohortDefinition.Links;
     strictProps: CohortDefinition.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'cohortId';
     apiName: 'CohortDefinition';
     description: 'A demographic cohort definition used for natural-person population segmentation.';
     displayName: 'Cohort Definition';
@@ -132,18 +160,36 @@ export interface CohortDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      segmentedResolutions: $ObjectMetadata.Link<IdentityResolution, false>;
+      identityResolutions: $ObjectMetadata.Link<IdentityResolution, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'cohortId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CohortId'
+       */
+      cohortId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,12 +211,6 @@ export interface CohortDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -183,15 +223,27 @@ export interface CohortDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PopulationSize'
        */
       populationSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +259,7 @@ export interface CohortDefinition extends $ObjectTypeDefinition {
     };
     rid: 'ri.CohortDefinition';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'cohortId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const CohortDefinition = {
   type: 'object',
   apiName: 'CohortDefinition',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'cohortId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CohortDefinition',

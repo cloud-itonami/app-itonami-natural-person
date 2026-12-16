@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { XrpcRequest } from './XrpcRequest.js';
 import type { WorkerDeployment } from './WorkerDeployment.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +17,33 @@ import type {
 
 export namespace RouteHandler {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deploymentId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'handlerId'
     | 'handlerName'
-    | 'hasTests'
-    | 'lastModifiedAt'
-    | 'sourceFile'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'repositoryAnchorId'
+    | 'routePattern'
+    | 'testCoverage'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deployedHandlers: WorkerDeployment.ObjectSet;
-    readonly routingHandlers: $SingleLinkAccessor<XrpcRequest>;
+    readonly deployedWorker: $SingleLinkAccessor<WorkerDeployment>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,15 +53,15 @@ export namespace RouteHandler {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'DeploymentId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly deploymentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +77,45 @@ export namespace RouteHandler {
     /**
      *   property status: active
      *
+     *   display name: 'HandlerId'
+     */
+    readonly handlerId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'HandlerName'
      */
     readonly handlerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasTests'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasTests: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'Priority'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly priority: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFile'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceFile: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutePattern'
+     */
+    readonly routePattern: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestCoverage'
+     */
+    readonly testCoverage: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +149,16 @@ export interface RouteHandler extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RouteHandler';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'handlerId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RouteHandler.ObjectSet;
     props: RouteHandler.Props;
     linksType: RouteHandler.Links;
     strictProps: RouteHandler.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'handlerId';
     apiName: 'RouteHandler';
-    description: 'A ClojureScript route handler that determines which view or worker logic responds to an incoming request.';
+    description: 'A route handler definition within the ClojureScript routing layer (src/natural_person/route.cljk).';
     displayName: 'Route Handler';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,24 @@ export interface RouteHandler extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployedHandlers: $ObjectMetadata.Link<WorkerDeployment, true>;
-      routingHandlers: $ObjectMetadata.Link<XrpcRequest, false>;
+      deployedWorker: $ObjectMetadata.Link<WorkerDeployment, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'handlerId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,15 +194,15 @@ export interface RouteHandler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'DeploymentId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      deploymentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +218,45 @@ export interface RouteHandler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HandlerId'
+       */
+      handlerId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'HandlerName'
        */
       handlerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasTests'
+       *   display name: 'OntologyVerificationState'
        */
-      hasTests: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'Priority'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFile'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceFile: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutePattern'
+       */
+      routePattern: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestCoverage'
+       */
+      testCoverage: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +272,7 @@ export interface RouteHandler extends $ObjectTypeDefinition {
     };
     rid: 'ri.RouteHandler';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'handlerId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +282,7 @@ export const RouteHandler = {
   type: 'object',
   apiName: 'RouteHandler',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'handlerId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RouteHandler',

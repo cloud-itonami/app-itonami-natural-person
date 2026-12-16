@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkerDeployment } from './WorkerDeployment.js';
-import type { RouteHandler } from './RouteHandler.js';
+import type { IdentityResolution } from './IdentityResolution.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,34 @@ import type {
 
 export namespace XrpcRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRelayed'
     | 'method'
-    | 'payloadSizeBytes'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
     | 'receivedAt'
+    | 'relayStatus'
+    | 'repositoryAnchorId'
+    | 'requestId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly handledRequests: RouteHandler.ObjectSet;
-    readonly relayedRequests: WorkerDeployment.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly identityResolutions: IdentityResolution.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +62,6 @@ export namespace XrpcRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,27 +74,45 @@ export namespace XrpcRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsRelayed'
-     */
-    readonly isRelayed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Method'
      */
     readonly method: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadDigest'
+     */
+    readonly payloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReceivedAt'
      */
     readonly receivedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelayStatus'
+     */
+    readonly relayStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestId'
+     */
+    readonly requestId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -123,16 +146,16 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'XrpcRequest';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'requestId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: XrpcRequest.ObjectSet;
     props: XrpcRequest.Props;
     linksType: XrpcRequest.Links;
     strictProps: XrpcRequest.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'requestId';
     apiName: 'XrpcRequest';
-    description: 'An incoming XRPC request relayed through the MCP router to the edge appview worker.';
+    description: 'An incoming XRPC relay request routed through the MCP router at mcp.etzhayyim.com.';
     displayName: 'XRPC Request';
     icon: {
       type: 'blueprint';
@@ -141,19 +164,26 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handledRequests: $ObjectMetadata.Link<RouteHandler, true>;
-      relayedRequests: $ObjectMetadata.Link<WorkerDeployment, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      identityResolutions: $ObjectMetadata.Link<IdentityResolution, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'requestId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,12 +199,6 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -187,27 +211,45 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRelayed'
-       */
-      isRelayed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Method'
        */
       method: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadDigest'
+       */
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReceivedAt'
        */
       receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelayStatus'
+       */
+      relayStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestId'
+       */
+      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +265,7 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
     };
     rid: 'ri.XrpcRequest';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'requestId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +275,7 @@ export const XrpcRequest = {
   type: 'object',
   apiName: 'XrpcRequest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'requestId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.XrpcRequest',

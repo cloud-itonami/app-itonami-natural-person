@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-natural-person
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.naturalpersonedgeappview.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-natural-person")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7242)
+    (:md/sha256 "c8002d2a463d9f19a7376137a1d4212ab0c5b49440381d0432677cfeecc4da48"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 16058)
+    (:md/sha256 "99cd1c29a27a42d226a950b8171a5eee8ca72f9d346c0bfe673ed524b7d99531"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 14299)
+    (:md/sha256 "37e56c7cffc1c9581b95b7b85eb201a5948208d28e253426437cc7f2153d015d"))
+
+)

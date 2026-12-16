@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveDidIdentity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cohortId: {
+      displayName: 'CohortId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     createdAt: {
@@ -35,12 +47,6 @@ export namespace resolveDidIdentity {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,16 +59,40 @@ export namespace resolveDidIdentity {
       nullable: false;
       type: 'string';
     };
-    resolutionStatus: {
-      displayName: 'ResolutionStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestId: {
+      displayName: 'RequestId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolutionId: {
+      displayName: 'ResolutionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    resolved: {
+      displayName: 'Resolved';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     resolvedAt: {
       displayName: 'ResolvedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -80,10 +110,14 @@ export namespace resolveDidIdentity {
   };
 
   /**
-   * Attempt resolution of a declared DID against the identity registry.
+   * Initiates a DID identity resolution attempt for a natural person entity.
    */
   export interface Params {
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cohortId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,15 +125,21 @@ export namespace resolveDidIdentity {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly resolutionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionId: ActionParam.PrimitiveType<'string'>;
+
+    readonly resolved: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly resolvedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace resolveDidIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Attempt resolution of a declared DID against the identity registry.
+     * Initiates a DID identity resolution attempt for a natural person entity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveDidIdentity.Params,
@@ -124,28 +164,33 @@ export namespace resolveDidIdentity {
 }
 
 /**
- * Attempt resolution of a declared DID against the identity registry.
+ * Initiates a DID identity resolution attempt for a natural person entity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [cohortId]
+ * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} didIdentifier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} resolutionStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [requestId]
+ * @param {ActionParam.PrimitiveType<"string">} resolutionId
+ * @param {ActionParam.PrimitiveType<"boolean">} resolved
+ * @param {ActionParam.PrimitiveType<"timestamp">} resolvedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface resolveDidIdentity extends ActionDefinition<resolveDidIdentity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveDidIdentity';
-    description: 'Attempt resolution of a declared DID against the identity registry.';
+    description: 'Initiates a DID identity resolution attempt for a natural person entity.';
     displayName: 'Resolve DID Identity';
     modifiedEntities: {
       IdentityResolution: {

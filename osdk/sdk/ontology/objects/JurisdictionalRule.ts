@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IdentityResolution } from './IdentityResolution.js';
+import type { WorkerDeployment } from './WorkerDeployment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,39 @@ import type {
 
 export namespace JurisdictionalRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'complianceLevel'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'enforcedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
     | 'jurisdictionCode'
-    | 'lastEvaluatedAt'
-    | 'ruleVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionId'
+    | 'ruleId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluations: $SingleLinkAccessor<IdentityResolution>;
+    readonly resolvedIdentity: $SingleLinkAccessor<IdentityResolution>;
+    readonly workerDeployments: WorkerDeployment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceLevel'
+     */
+    readonly complianceLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +66,9 @@ export namespace JurisdictionalRule {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EnforcedAt'
      */
-    readonly entityId: $PropType['string'];
+    readonly enforcedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +84,33 @@ export namespace JurisdictionalRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
-     */
-    readonly isEnforced: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'JurisdictionCode'
      */
     readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleVersion: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionId'
+     */
+    readonly resolutionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -121,16 +144,16 @@ export interface JurisdictionalRule extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JurisdictionalRule';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'ruleId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JurisdictionalRule.ObjectSet;
     props: JurisdictionalRule.Props;
     linksType: JurisdictionalRule.Links;
     strictProps: JurisdictionalRule.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'ruleId';
     apiName: 'JurisdictionalRule';
-    description: 'A compliance rule governing natural-person identity evaluation within a specific legal jurisdiction.';
+    description: 'A compliance rule governing jurisdictional evaluation across the 19 jurisdictions described in AGENTS.md.';
     displayName: 'Jurisdictional Rule';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,31 @@ export interface JurisdictionalRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluations: $ObjectMetadata.Link<IdentityResolution, false>;
+      resolvedIdentity: $ObjectMetadata.Link<IdentityResolution, false>;
+      workerDeployments: $ObjectMetadata.Link<WorkerDeployment, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'ruleId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceLevel'
+       */
+      complianceLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +202,9 @@ export interface JurisdictionalRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EnforcedAt'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      enforcedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +220,33 @@ export interface JurisdictionalRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
-       */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'JurisdictionCode'
        */
       jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionId'
+       */
+      resolutionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +262,7 @@ export interface JurisdictionalRule extends $ObjectTypeDefinition {
     };
     rid: 'ri.JurisdictionalRule';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'ruleId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +272,7 @@ export const JurisdictionalRule = {
   type: 'object',
   apiName: 'JurisdictionalRule',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'ruleId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JurisdictionalRule',
