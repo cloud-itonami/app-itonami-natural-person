@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { XrpcRequest } from './XrpcRequest.js';
 import type { JurisdictionalRule } from './JurisdictionalRule.js';
 import type { CohortDefinition } from './CohortDefinition.js';
 import type {
@@ -18,24 +19,42 @@ import type {
 
 export namespace IdentityResolution {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cohortId'
     | 'confidenceScore'
     | 'createdAt'
     | 'didIdentifier'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'resolutionStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestId'
+    | 'resolutionId'
+    | 'resolved'
     | 'resolvedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableRules: JurisdictionalRule.ObjectSet;
-    readonly cohortMemberships: CohortDefinition.ObjectSet;
+    readonly cohortMembership: $SingleLinkAccessor<CohortDefinition>;
+    readonly jurisdictionalRules: JurisdictionalRule.ObjectSet;
+    readonly sourceRequests: $SingleLinkAccessor<XrpcRequest>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CohortId'
+     */
+    readonly cohortId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +82,6 @@ export namespace IdentityResolution {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,9 +94,33 @@ export namespace IdentityResolution {
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolutionStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestId'
+     */
+    readonly requestId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionId'
+     */
+    readonly resolutionId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'Resolved'
+     */
+    readonly resolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +160,16 @@ export interface IdentityResolution extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IdentityResolution';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'resolutionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IdentityResolution.ObjectSet;
     props: IdentityResolution.Props;
     linksType: IdentityResolution.Links;
     strictProps: IdentityResolution.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'resolutionId';
     apiName: 'IdentityResolution';
-    description: 'A record of natural-person identity resolution attempt against the declared DID.';
+    description: 'A DID identity resolution record for a natural person entity.';
     displayName: 'Identity Resolution';
     icon: {
       type: 'blueprint';
@@ -141,19 +178,32 @@ export interface IdentityResolution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<JurisdictionalRule, true>;
-      cohortMemberships: $ObjectMetadata.Link<CohortDefinition, true>;
+      cohortMembership: $ObjectMetadata.Link<CohortDefinition, false>;
+      jurisdictionalRules: $ObjectMetadata.Link<JurisdictionalRule, true>;
+      sourceRequests: $ObjectMetadata.Link<XrpcRequest, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'resolutionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CohortId'
+       */
+      cohortId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,12 +231,6 @@ export interface IdentityResolution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,9 +243,33 @@ export interface IdentityResolution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      resolutionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestId'
+       */
+      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionId'
+       */
+      resolutionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Resolved'
+       */
+      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +291,7 @@ export interface IdentityResolution extends $ObjectTypeDefinition {
     };
     rid: 'ri.IdentityResolution';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'resolutionId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +301,7 @@ export const IdentityResolution = {
   type: 'object',
   apiName: 'IdentityResolution',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'resolutionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IdentityResolution',

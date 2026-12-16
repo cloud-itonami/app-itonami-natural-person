@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceLevel: {
+      displayName: 'ComplianceLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +35,11 @@ export namespace evaluateJurisdiction {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    enforcedAt: {
+      displayName: 'EnforcedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,29 +53,35 @@ export namespace evaluateJurisdiction {
       nullable: false;
       type: 'string';
     };
-    isEnforced: {
-      displayName: 'IsEnforced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
     jurisdictionCode: {
       displayName: 'JurisdictionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    ruleVersion: {
-      displayName: 'RuleVersion';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolutionId: {
+      displayName: 'ResolutionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleId: {
+      displayName: 'RuleId';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace evaluateJurisdiction {
   };
 
   /**
-   * Run compliance evaluation against a jurisdictional rule set for a given identity resolution.
+   * Evaluates a jurisdictional rule against the current compliance posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complianceLevel: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly enforcedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
-
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace evaluateJurisdiction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run compliance evaluation against a jurisdictional rule set for a given identity resolution.
+     * Evaluates a jurisdictional rule against the current compliance posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateJurisdiction.Params,
@@ -124,28 +148,31 @@ export namespace evaluateJurisdiction {
 }
 
 /**
- * Run compliance evaluation against a jurisdictional rule set for a given identity resolution.
+ * Evaluates a jurisdictional rule against the current compliance posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} complianceLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} enforcedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} ruleVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [resolutionId]
+ * @param {ActionParam.PrimitiveType<"string">} ruleId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateJurisdiction extends ActionDefinition<evaluateJurisdiction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateJurisdiction';
-    description: 'Run compliance evaluation against a jurisdictional rule set for a given identity resolution.';
+    description: 'Evaluates a jurisdictional rule against the current compliance posture.';
     displayName: 'Evaluate Jurisdiction';
     modifiedEntities: {
       JurisdictionalRule: {

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { XrpcRequest } from './XrpcRequest.js';
 import type { RouteHandler } from './RouteHandler.js';
+import type { JurisdictionalRule } from './JurisdictionalRule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,39 @@ import type {
 
 export namespace WorkerDeployment {
   export type PropertyKeys =
-    | 'compiledAt'
+    | 'bundleDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentPath'
+    | 'deployedAt'
+    | 'deploymentId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'nanoid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ruleId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetDeployment: $SingleLinkAccessor<RouteHandler>;
-    readonly upstreamDeployments: $SingleLinkAccessor<XrpcRequest>;
+    readonly governingRule: $SingleLinkAccessor<JurisdictionalRule>;
+    readonly routeHandlers: RouteHandler.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'BundleDigest'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly bundleDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +60,21 @@ export namespace WorkerDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentPath'
+     *   display name: 'DeployedAt'
      */
-    readonly deploymentPath: $PropType['string'] | undefined;
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentId'
+     */
+    readonly deploymentId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,15 +90,27 @@ export namespace WorkerDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Nanoid'
      */
     readonly nanoid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +144,16 @@ export interface WorkerDeployment extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WorkerDeployment';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'deploymentId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WorkerDeployment.ObjectSet;
     props: WorkerDeployment.Props;
     linksType: WorkerDeployment.Links;
     strictProps: WorkerDeployment.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'deploymentId';
     apiName: 'WorkerDeployment';
-    description: 'A Cloudflare Worker deployment unit built from ClojureScript via shadow-cljs :esm target.';
+    description: 'A Cloudflare Worker deployment artifact for the ClojureScript edge appview.';
     displayName: 'Worker Deployment';
     icon: {
       type: 'blueprint';
@@ -141,25 +162,31 @@ export interface WorkerDeployment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetDeployment: $ObjectMetadata.Link<RouteHandler, false>;
-      upstreamDeployments: $ObjectMetadata.Link<XrpcRequest, false>;
+      governingRule: $ObjectMetadata.Link<JurisdictionalRule, false>;
+      routeHandlers: $ObjectMetadata.Link<RouteHandler, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'deploymentId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'BundleDigest'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      bundleDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,21 +196,21 @@ export interface WorkerDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentPath'
+       *   display name: 'DeployedAt'
        */
-      deploymentPath: $PropertyDef<'string', 'nullable', 'single'>;
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentId'
+       */
+      deploymentId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +226,27 @@ export interface WorkerDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Nanoid'
        */
       nanoid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +262,7 @@ export interface WorkerDeployment extends $ObjectTypeDefinition {
     };
     rid: 'ri.WorkerDeployment';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'deploymentId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +272,7 @@ export const WorkerDeployment = {
   type: 'object',
   apiName: 'WorkerDeployment',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'deploymentId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WorkerDeployment',

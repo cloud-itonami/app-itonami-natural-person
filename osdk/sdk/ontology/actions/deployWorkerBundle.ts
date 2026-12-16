@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployWorkerBundle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    compiledAt: {
-      displayName: 'CompiledAt';
+    bundleDigest: {
+      displayName: 'BundleDigest';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,8 +29,14 @@ export namespace deployWorkerBundle {
       nullable: false;
       type: 'timestamp';
     };
-    deploymentPath: {
-      displayName: 'DeploymentPath';
+    deployedAt: {
+      displayName: 'DeployedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    deploymentId: {
+      displayName: 'DeploymentId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,12 +46,6 @@ export namespace deployWorkerBundle {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,16 +59,28 @@ export namespace deployWorkerBundle {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     nanoid: {
       displayName: 'Nanoid';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleId: {
+      displayName: 'RuleId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace deployWorkerBundle {
   };
 
   /**
-   * Compile ClojureScript sources via shadow-cljs :esm and deploy to Cloudflare Worker.
+   * Deploys a ClojureScript worker bundle to the Cloudflare Worker runtime.
    */
   export interface Params {
-    readonly compiledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly bundleDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deploymentPath: ActionParam.PrimitiveType<'string'>;
+    readonly deployedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deploymentId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly nanoid: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deployWorkerBundle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compile ClojureScript sources via shadow-cljs :esm and deploy to Cloudflare Worker.
+     * Deploys a ClojureScript worker bundle to the Cloudflare Worker runtime.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployWorkerBundle.Params,
@@ -124,28 +148,31 @@ export namespace deployWorkerBundle {
 }
 
 /**
- * Compile ClojureScript sources via shadow-cljs :esm and deploy to Cloudflare Worker.
+ * Deploys a ClojureScript worker bundle to the Cloudflare Worker runtime.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} compiledAt
+ * @param {ActionParam.PrimitiveType<"string">} bundleDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deploymentPath
+ * @param {ActionParam.PrimitiveType<"timestamp">} deployedAt
+ * @param {ActionParam.PrimitiveType<"string">} deploymentId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} nanoid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [ruleId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployWorkerBundle extends ActionDefinition<deployWorkerBundle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployWorkerBundle';
-    description: 'Compile ClojureScript sources via shadow-cljs :esm and deploy to Cloudflare Worker.';
+    description: 'Deploys a ClojureScript worker bundle to the Cloudflare Worker runtime.';
     displayName: 'Deploy Worker Bundle';
     modifiedEntities: {
       WorkerDeployment: {
